@@ -36,4 +36,4 @@ Using an appropriate SPI flash programmer, such as a CH341, FT2232, etc. and a S
 
 Look for the hard-coded hash (on the author's own device, it was located at offset `0x16BE18`): `E597301A1D89FF3F6D318DBF4DBA0A5ABC5ECBEA` - same as is described for the Firebox T10 on the OpenWrt mailing list. It is stored in big-endian byte order. Replace it with some other, known, hash, like `7110EDA4D09E062AA5E4A390B0A572AC0D2C0220`, which maps to "1234".
 
-Now, write the image back into the SPI flash. If you have done everything correctly, the device should boot up as normal, except that the U-Boot command line can now be accessed with a known password.
+Now, write the image back into the SPI flash. If you have done everything correctly, the device should boot up as normal, however the U-Boot command line can now be accessed with a known password.
