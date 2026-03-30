@@ -28,7 +28,7 @@ Look for the byte at offset 0x19 on the RCW printout - the third bit corresponds
 
 # Reading the NOR flash device
 
-To work around the U-Boot password, we must first read out the bootloader that's currently loaded on the NOR flash.
+To work around the U-Boot password, we must first read out the bootloader present in the NOR flash.
 
 Locate the NOR flash device, an IC with a SO-8 package located close to the big heatsink.
 
