@@ -2,7 +2,7 @@
 
 To interrupt the boot process, hold Ctrl+C as the boot menu appears. A password prompt will appear; this password is currently unknown.
 
-[This appears to be a feature of WatchGuard products](https://lists.infradead.org/pipermail/lede-commits/2023-March/017537.html), and, as described in the OpenWrt mailing list, it is a hard-coded SHA1 hash. So, as described in the post, we need to patch this hash to one that maps to a known value, so we can access the bootloader. This is a risky process that may damage your device.
+[This appears to be a feature of WatchGuard products](https://lists.infradead.org/pipermail/lede-commits/2023-March/017537.html), and, as described in the OpenWrt mailing list, it is a hard-coded SHA1 hash. So, as described in the linked post, we need to patch this hash to one that maps to a known value, so we can access the bootloader. This is a risky process that may damage your device.
 
 # Checking if secure boot is enabled
 
@@ -34,4 +34,6 @@ Locate the NOR flash device, an IC with a SO-8 package located close to the big 
 
 Using an appropriate SPI flash programmer, such as a CH341, FT2232, etc. and a SO-8 clip of some sort (alternatively, it can be desoldered and read off-board), read the flash device. It has a capacity of 4 MB. The SoC uses 1.8 V logic levels, so you must use a 1.8 V level shifter for your programmer.
 
-Look for the hard-coded hash (on the author's own device, it was located at offset `0x16BE18`): `E597301A1D89FF3F6D318DBF4DBA0A5ABC5ECBEA` - same as is described for the Firebox T10 on the OpenWrt mailing list. It is stored in big-endian byte order. Replace it with some other hash, like `7110EDA4D09E062AA5E4A390B0A572AC0D2C0220`, which maps to "1234".
+Look for the hard-coded hash (on the author's own device, it was located at offset `0x16BE18`): `E597301A1D89FF3F6D318DBF4DBA0A5ABC5ECBEA` - same as is described for the Firebox T10 on the OpenWrt mailing list. It is stored in big-endian byte order. Replace it with some other, known, hash, like `7110EDA4D09E062AA5E4A390B0A572AC0D2C0220`, which maps to "1234".
+
+Now, write the image back into the SPI flash. If you have done everything correctly, the device should boot up as normal, except that the U-Boot command line can now be accessed with a known password.
