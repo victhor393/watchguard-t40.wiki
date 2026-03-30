@@ -2,7 +2,7 @@
 
 To interrupt the boot process, hold Ctrl+C as the boot menu appears. A password prompt will appear; this password is currently unknown.
 
-[This appears to be a feature of WatchGuard products](https://lists.infradead.org/pipermail/lede-commits/2023-March/017537.html), and, as described in the OpenWrt mailing list, it is a hard-coded SHA1 hash. So, as described in the linked post, we need to patch this hash to one that maps to a known value, so we can access the bootloader. This is a risky process that may damage your device.
+[This appears to be a feature of WatchGuard products](https://lists.infradead.org/pipermail/lede-commits/2023-March/017537.html), and, as described in the OpenWrt mailing list, it is a hard-coded SHA1 hash. So, as described in the linked post, we need to patch this hash to one that maps to a known value, so we can access the bootloader command line. This is a risky process that may damage your device.
 
 # Checking if secure boot is enabled
 
