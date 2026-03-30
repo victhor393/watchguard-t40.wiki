@@ -32,6 +32,8 @@ Inside, we can find the following components of interest:
 
 * Freescale Layerscape LS1043A SoC (1 GHz), beneath the heatsink
 * 4 GB DDR4 RAM
-* 4 MB NOR flash
+* 4 MB NOR flash, SPI
 * an empty spot for a Wi-Fi controller, soldered directly to the PCB
 * M.2 2242 slot with a 16 GB SATA SSD
+
+Opening the case is (currently) a requirement, as we need to modify the bootloader image inside this SPI flash.
