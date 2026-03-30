@@ -22,6 +22,8 @@ There are 15 LEDs on the front, arranged in two separate rows, plus an additiona
 
 The back features a total of 5 Gigabit Ethernet ports (one of which is capable of supplying power via POE), 2 USB 5 Gbps ports, a RJ45 serial port with an "industry standard" (Cisco) pinout and a Kycon 3-pin power connector, which accepts a 48 V power supply.
 
+The serial port provides console access to the bootloader (U-Boot) and the operating system. It runs at 115200 baud, 8 data bits, no parity, 1 stop bit, as is typical.
+
 # Inside the case
 
 The case is secured by four Torx (likely T9 or T10? I took mine off with a flathead...) screws on the sides, one of the screws is covered by a tamper-evident ("VOID") sticker. 
