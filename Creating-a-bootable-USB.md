@@ -4,14 +4,14 @@ Unfortunately, the Firebox T40 cannot boot a `aarch64` live USB directly, as imp
 
 # Building the device tree
 
-The Freescale Layerscape series is reasonably well supported by the mainline kernel, so we should be able to boot most Linux distributions (bootloader bugs aside) without modifications, other than a device tree file for our device. We cannot rely on the device tree provided by U-Boot, as the downstream kernel from the Freescale LSDK (as used by WatchGuard to build their software stacks) contains a few differences that make it not fully compatible. It is enough to boot the system, although some peripherals are not functional.
+The Freescale Layerscape series is reasonably well supported by the mainline kernel, so we should be able to boot most Linux distributions (bootloader bugs aside) without modifications, other than a device tree file for our device. We cannot rely on the device tree provided by U-Boot, as the downstream kernel from the Freescale LSDK (as used by WatchGuard) contains a few differences that make it not fully compatible with mainline. It is enough to boot the system, although some peripherals are not functional.
 
 To that end, a device tree suitable for the mainline kernel is made available in this repository - `ls1043aqds_t40.dts`. It should provide for a usable experience, with fully working serial console, USB, Ethernet interfaces and `cpufreq`.
 
 1. Download and extract a suitable kernel source archive, such as the version used by the distribution you intend to run
 2. Copy the `ls1043aqds_t40.dts` file to `arch/arm64/boot/dts/freescale/`
 3. Add the device tree file to the `Makefile` inside this path by adding this line: `dtb-$(CONFIG_ARCH_LAYERSCAPE) += ls1043aqds_t40.dtb`, near the other LS1043A boards.
-4. Build the device tree binaries with `ARCH=arm64 make dtbs`. The binary file `ls1043aqds_t40.dtb` will be generated.
+4. Build the device tree binaries with `ARCH=arm64 make dtbs`, which should generate the `ls1043aqds_t40.dtb` file.
 
 # Building an openSUSE image
 
