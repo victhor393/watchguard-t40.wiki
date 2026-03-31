@@ -6,7 +6,7 @@ Unfortunately, the Firebox T40 cannot boot a `aarch64` live USB directly, as imp
 
 The Freescale Layerscape series is reasonably well supported by the mainline kernel, so we should be able to boot most Linux distributions (bootloader bugs aside) without modifications, other than a device tree file for our device. We cannot rely on the device tree provided by U-Boot, as the downstream kernel from the Freescale LSDK (as used by WatchGuard) contains a few differences that make it not fully compatible with mainline. It is enough to boot the system, although some peripherals are not functional.
 
-To that end, a device tree suitable for the mainline kernel is made available in this repository - `ls1043aqds_t40.dts`. It should provide for a usable experience, with fully working serial console, USB, Ethernet interfaces and `cpufreq`.
+To that end, a device tree suitable for the mainline kernel is made available in this repository - `ls1043aqds_t40.dts`. It should provide for a usable experience, with a working serial console, USB, Ethernet interfaces and `cpufreq`.
 
 1. Download and extract a suitable kernel source archive, such as the version used by the distribution you intend to run
 2. Copy the `ls1043aqds_t40.dts` file to `arch/arm64/boot/dts/freescale/`
