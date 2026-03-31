@@ -29,7 +29,9 @@ Check the target directory for the following build artifacts:
 1. `kiwi-test-image-live-disk.aarch64-x.y.z.initrd` (initrd, which is not copied into the target filesystem, for some reason)
 2. `kiwi-test-image-live-disk.aarch64-x.y.z` (disk image)
 
-Once that's checked, proceed with the following steps:
+# Copying the image to a USB drive
+
+These steps can be modified to run other Linux distributions, adapt as needed. The only thing that's really important is the `extlinux.conf` file, it should be configured correctly so that U-Boot finds the kernel and initrd we want to boot.
 
 1. Write the disk image to a USB flash drive of some kind, and mount the filesystem on the USB drive afterwards.
 2. Create a file named `extlinux.conf` inside directory `/boot/extlinux/` on the USB drive.
