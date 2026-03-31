@@ -10,8 +10,8 @@ To that end, a device tree suitable for the mainline kernel is made available in
 
 1. Download and extract a suitable kernel source archive, such as the version used by the distribution you intend to run
 2. Copy the `ls1043aqds_t40.dts` file to `arch/arm64/boot/dts/freescale/`
-3. Add the device tree file to the `Makefile` by adding this line: `dtb-$(CONFIG_ARCH_LAYERSCAPE) += ls1043aqds_t40.dtb`, near the other LS1043A boards.
-4. Build the device tree binaries with `ARCH=arm64 make dtbs`. The binary file `ls1043aqds_t40.dtb` should be generated.
+3. Add the device tree file to the `Makefile` inside this path by adding this line: `dtb-$(CONFIG_ARCH_LAYERSCAPE) += ls1043aqds_t40.dtb`, near the other LS1043A boards.
+4. Build the device tree binaries with `ARCH=arm64 make dtbs`. The binary file `ls1043aqds_t40.dtb` will be generated.
 
 # Building an openSUSE image
 
