@@ -15,4 +15,25 @@ To that end, a device tree suitable for the mainline kernel is made available in
 
 # Building an openSUSE image
 
-The `kiwi-ng` image building tool can be used to construct an openSUSE image that can be booted using extlinux.
+The KIWI-ng image building tool can be used to construct an openSUSE image that can be booted using extlinux.
+
+In this repository, an `appliance.kiwi` file is provided, which should allow a very bare-bones openSUSE image to be built. It is not specific to this device, as it uses the default openSUSE kernel and file system. The only thing we need to add is the extlinux configuration file for U-Boot and the device tree file.
+
+The following command can be used to generate an image:
+
+`sudo kiwi-ng --debug --target-arch=aarch64 --profile=Disk --type=kis system build --description ./ --set-repo https://download.opensuse.org/ports/aarch64/tumbleweed/repo/oss/ --target-dir /tmp/myimage`
+
+(read the [KIWI-ng](https://osinside.github.io/kiwi/) documentation for more information)
+
+Check the target directory for the following build artifacts:
+1. `kiwi-test-image-live-disk.aarch64-x.y.z.initrd` (initrd, which is not copied into the target filesystem, for some reason)
+2. `kiwi-test-image-live-disk.aarch64-x.y.z` (disk image)
+
+Once that's checked, proceed with the following steps:
+
+1. Write the disk image to a USB flash drive of some kind, and mount the filesystem on the USB drive afterwards.
+2. Create a file named `extlinux.conf` inside directory `/boot/extlinux/` on the USB drive.
+3. Write the following to the `extlinux.conf` file created previously:
+
+4. Use `ls -l` to identify where the `/boot/initrd` symlink in the USB drive leads to (it should be broken), copy and rename the generated initrd into `/boot`, such that the `/boot/initrd` symlink links to this file.
+5. Copy the `ls1043aqds_t40.dtb` file we generated previously to `/boot/dtb` in the USB drive.
