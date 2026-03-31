@@ -48,4 +48,5 @@ LABEL Watchguard T40
       APPEND root=UUID=<insert UUID of filesystem on USB drive here> rw modprobe.blacklist=optee modprobe.blacklist=at803x
 ```
 4. Use `ls -l` to identify where the `/boot/initrd` symlink in the USB drive leads to (it should be broken), copy and rename the generated initrd into `/boot`, such that the `/boot/initrd` symlink links to this file.
-5. Copy the `ls1043aqds_t40.dtb` file we generated previously to `/boot/dtb` in the USB drive.
+5. Copy the `ls1043aqds_t40.dtb` file we generated previously to `/boot/dtb` in the USB drive. At this point, it should be ready to go.
+6. Unmount, unplug the USB drive and plug it into the router.
