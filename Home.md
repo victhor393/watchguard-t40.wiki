@@ -1,3 +1,3 @@
 Welcome to the watchguard-t40 wiki!
 
-Read the sidebar for an introduction to the device, how to boot from USB, and other miscellaneous notes.
+Check the sidebar for an introduction to the device, how to boot from USB, and other miscellaneous notes.
