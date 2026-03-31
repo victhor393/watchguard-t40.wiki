@@ -61,4 +61,4 @@ If you have more than one USB storage device plugged in, you may have to set a d
 
 `setenv ramdisk_addr_r 0x85000000; setenv devnum <your device number here>; run usb_boot`
 
-That's it, your device should be booting from USB now.
+That's it, your device should boot from the USB drive now. Keep in mind this change is not permanent - you may need to change the default `bootcmd` if you want to boot from USB by default.
