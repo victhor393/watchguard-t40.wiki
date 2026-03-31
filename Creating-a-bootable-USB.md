@@ -34,7 +34,8 @@ Once that's checked, proceed with the following steps:
 1. Write the disk image to a USB flash drive of some kind, and mount the filesystem on the USB drive afterwards.
 2. Create a file named `extlinux.conf` inside directory `/boot/extlinux/` on the USB drive.
 3. Write the following to the `extlinux.conf` file created previously:
-`TIMEOUT 10
+```
+TIMEOUT 10
 DEFAULT primary
 MENU TITLE openSUSE
 LABEL Watchguard T40
@@ -42,6 +43,7 @@ LABEL Watchguard T40
       LINUX /boot/Image
       INITRD /boot/initrd
       FDT /boot/dtb/ls1043aqds_t40.dtb
-      APPEND root=UUID=9e7609c9-8c42-45a9-8b10-391e72586311 rw modprobe.blacklist=optee modprobe.blacklist=at803x`
+      APPEND root=UUID=<insert UUID of filesystem on USB drive here> rw modprobe.blacklist=optee modprobe.blacklist=at803x
+```
 4. Use `ls -l` to identify where the `/boot/initrd` symlink in the USB drive leads to (it should be broken), copy and rename the generated initrd into `/boot`, such that the `/boot/initrd` symlink links to this file.
 5. Copy the `ls1043aqds_t40.dtb` file we generated previously to `/boot/dtb` in the USB drive.
