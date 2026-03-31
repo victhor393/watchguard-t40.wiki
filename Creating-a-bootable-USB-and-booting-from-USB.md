@@ -49,4 +49,16 @@ LABEL Watchguard T40
 ```
 4. Use `ls -l` to identify where the `/boot/initrd` symlink in the USB drive leads to (it should be broken), copy and rename the generated initrd into `/boot`, such that the `/boot/initrd` symlink links to this file.
 5. Copy the `ls1043aqds_t40.dtb` file we generated previously to `/boot/dtb` in the USB drive. At this point, it should be ready to go.
-6. Unmount, unplug the USB drive and plug it into the router.
+6. Unmount, unplug the USB drive and plug it into the device.
+
+# Bootloader configuration
+
+With the USB drive prepared, turn on the device and interrupt the boot process by pressing Ctrl+C at the boot options menu, enter the password  set during the bootloader patching step, and use the following command to boot from USB:
+
+`setenv ramdisk_addr_r 0x85000000; run bootcmd_usb0`
+
+If you have more than one USB storage device plugged in, you may have to set a different device number to get it to boot:
+
+`setenv ramdisk_addr_r 0x85000000; setenv devnum <your device number here>; run usb_boot`
+
+That's it, your device should be booting from USB now.
