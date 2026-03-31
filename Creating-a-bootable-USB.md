@@ -8,6 +8,11 @@ The Freescale Layerscape series is reasonably well supported by the mainline ker
 
 To that end, a device tree suitable for the mainline kernel is made available in this repository - `ls1043aqds_t40.dts`. It should provide for a usable experience, with fully working serial console, USB, Ethernet interfaces and `cpufreq`.
 
+1. Download and extract a suitable kernel source archive, such as the version used by the distribution you intend to run
+2. Copy the `ls1043aqds_t40.dts` file to `arch/arm64/boot/dts/freescale/`
+3. Add the device tree file to the `Makefile` by adding this line: `dtb-$(CONFIG_ARCH_LAYERSCAPE) += ls1043aqds_t40.dtb`, near the other LS1043A boards.
+4. Build the device tree binaries with `ARCH=arm64 make dtbs`. The binary file `ls1043aqds_t40.dtb` should be generated.
+
 # Building an openSUSE image
 
 The `kiwi-ng` image building tool can be used to construct an openSUSE image that can be booted using extlinux.
